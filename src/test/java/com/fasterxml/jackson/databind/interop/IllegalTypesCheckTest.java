@@ -146,6 +146,18 @@ public class IllegalTypesCheckTest extends BaseMapTest
         _testIllegalType("org.apache.ibatis.datasource.jndi.JndiDataSourceFactory");
     }
 
+    // // // Tests for [databind#1931]: all c3p0 DataSource variants blocked, not just listed ones
+    public void testC3P0DataSourceTypes1931() throws Exception
+    {
+        _testIllegalType("com.mchange.v2.c3p0.ComboPooledDataSource");
+    }
+
+    // // // Tests for [databind#2998]/[databind#3004]: tomcat-dbcp (embedded dbcp 2.x)
+    public void testTomcatDbcp2Types2998() throws Exception
+    {
+        _testIllegalType("org.apache.tomcat.dbcp.dbcp2.datasources.SharedPoolDataSource");
+    }
+
     // // // Tests for [databind#1872]
     public void testJDKTypes1872() throws Exception
     {
